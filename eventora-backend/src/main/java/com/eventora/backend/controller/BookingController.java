@@ -16,7 +16,7 @@ import com.eventora.backend.service.BookingService;
 
 @RestController
 @RequestMapping("/api/bookings")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "${app.cors.origin:http://localhost:5173}"})
 public class BookingController {
 
     private final BookingService bookingService;
