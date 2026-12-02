@@ -1,0 +1,142 @@
+.contact-section {
+  min-height: 100vh;
+  padding: 130px 8% 80px;
+  background: #0b1020;
+  color: #fff;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-header > span {
+  color: #d6ad60;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.contact-header h1 {
+  font-size: 42px;
+  margin: 18px 0;
+}
+
+.contact-header h1 span {
+  color: #d6ad60;
+}
+
+.contact-header p,
+.contact-info > p {
+  color: #b8b8b8;
+  line-height: 1.7;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.contact-info,
+.contact-form {
+  background: #141b2d;
+  padding: 35px;
+  border: 1px solid rgba(214, 173, 96, 0.2);
+  border-radius: 15px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.contact-item svg {
+  color: #d6ad60;
+  min-width: 24px;
+}
+
+.contact-item h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.contact-item p {
+  color: #b8b8b8;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #0b1020;
+  border: 1px solid #30394d;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #d6ad60;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #999;
+}
+
+.contact-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  background: #d6ad60;
+  color: #0b1020;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 110px 5% 50px;
+  }
+
+  .contact-header h1 {
+    font-size: 30px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 25px;
+  }
+}

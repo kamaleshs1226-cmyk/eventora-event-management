@@ -1,0 +1,155 @@
+/* NAVBAR */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 7%;
+
+  background: rgba(11, 16, 32, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  z-index: 1000;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* NAVBAR VISIBILITY */
+
+.navbar-visible {
+  transform: translateY(0);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* NAV CONTAINER */
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+
+.nav-logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-logo span {
+  color: #d6ad60;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  position: relative;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.nav-links a:hover {
+  color: #d6ad60;
+}
+
+/* GOLD UNDERLINE */
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background: #d6ad60;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ACTIVE LINK */
+
+.nav-links a.active {
+  color: #d6ad60;
+}
+
+/* BOOKING BUTTON */
+
+.nav-booking {
+  padding: 12px 22px;
+  background: #d6ad60;
+  color: #0b1020;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.nav-booking:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.nav-booking.active-booking {
+  box-shadow: 0 0 18px rgba(214, 173, 96, 0.4);
+}
+
+/* MOBILE MENU BUTTON */
+
+.mobile-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 5%;
+  }
+
+  .nav-links,
+  .nav-booking {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .nav-logo {
+    font-size: 24px;
+  }
+}

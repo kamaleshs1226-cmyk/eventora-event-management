@@ -1,0 +1,26 @@
+# Node
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+**/target/
+*.class
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Uploaded files
+eventora-backend/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
