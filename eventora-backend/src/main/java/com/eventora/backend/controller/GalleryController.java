@@ -20,7 +20,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/gallery")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "${app.cors.origin:http://localhost:5173}"})
 public class GalleryController {
 
     private final GalleryRepository galleryRepository;

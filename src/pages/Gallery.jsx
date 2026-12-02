@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import "./Gallery.css";
 
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080") + "";
 const GALLERY_API = API_BASE_URL + "/api/gallery";
 
 // Existing sample images

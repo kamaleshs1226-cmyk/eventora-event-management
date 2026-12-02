@@ -11,7 +11,7 @@ import com.eventora.backend.service.ContactService;
 
 @RestController
 @RequestMapping("/api/contacts")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "${app.cors.origin:http://localhost:5173}"})
 public class ContactController {
 
     private final ContactService contactService;
