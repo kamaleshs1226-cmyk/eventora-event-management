@@ -1,7 +1,11 @@
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import "./Contact.css";
+
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -25,7 +29,7 @@ function Contact() {
     setLoading(true);
 
     try {
-      const response = await fetch((import.meta.env.VITE_API_URL || "http://localhost:8080") + "/api/contacts", {
+      const response = await fetch(`${API_URL}/api/contacts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -34,7 +38,7 @@ function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error("Contact submission failed");
+        throw new Error(`Contact submission failed: ${response.status}`);
       }
 
       const result = await response.json();

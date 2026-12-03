@@ -1,7 +1,11 @@
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarDays } from "lucide-react";
 import "./Booking.css";
+
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function Booking() {
   const [formData, setFormData] = useState({
@@ -26,26 +30,22 @@ function Booking() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setLoading(true);
 
     try {
-      const response = await fetch(
-        (import.meta.env.VITE_API_URL || "http://localhost:8080") + "/api/bookings",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            ...formData,
-            guests: Number(formData.guests),
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/bookings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          guests: Number(formData.guests),
+        }),
+      });
 
       if (!response.ok) {
-        throw new Error("Booking submission failed");
+        throw new Error(`Booking submission failed: ${response.status}`);
       }
 
       const result = await response.json();
@@ -64,7 +64,6 @@ function Booking() {
         location: "",
         message: "",
       });
-
     } catch (error) {
       console.error("Booking Error:", error);
       alert("Unable to submit your booking. Please try again.");
@@ -83,9 +82,7 @@ function Booking() {
       >
         <div className="booking-heading">
           <CalendarDays size={40} />
-
           <h1>Book Your Event</h1>
-
           <p>Let's create something unforgettable together.</p>
         </div>
 

@@ -1,5 +1,7 @@
+
 package com.eventora.backend.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -10,10 +12,14 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+
+    @Value("${app.cors.origin:http://localhost:5173}")
+    private String corsOrigin;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
@@ -24,17 +30,14 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
 
             .authorizeHttpRequests(auth -> auth
-
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Public booking and contact forms
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/bookings",
                     "/api/contacts"
                 ).permitAll()
 
-                // Public gallery viewing
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/gallery",
@@ -42,7 +45,6 @@ public class SecurityConfig {
                     "/uploads/**"
                 ).permitAll()
 
-                // Admin-only gallery management
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/gallery",
@@ -54,7 +56,6 @@ public class SecurityConfig {
                     "/api/gallery/**"
                 ).hasRole("ADMIN")
 
-                // Existing admin APIs
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                 .requestMatchers("/api/health").permitAll()
@@ -77,7 +78,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
+            Arrays.asList(
+                "http://localhost:5173",
+                corsOrigin
+            )
         );
 
         configuration.setAllowedMethods(
